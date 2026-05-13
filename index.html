@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>اعتذار خاص</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        h1 { color: #ff4d6d; margin-bottom: 30px; padding: 0 20px; font-size: 24px; pointer-events: none; }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            transition: all 0.2s ease;
+            touch-action: none;
+        }
+
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            z-index: 100;
+            white-space: nowrap;
+        }
+
+        #noBtn { 
+            background-color: #ccc; 
+            color: #333; 
+            position: fixed; 
+            z-index: 99;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #message { 
+            display: none; 
+            color: #590d22; 
+            padding: 20px; 
+            line-height: 1.8; 
+            font-size: 19px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="content">
+        <h1>اكو حيوان نسة تاريخ ميلادج، يريدج تسامحيه،</h1>
+        <button id="yesBtn" onclick="showLove()">إي اسامحه واحبه</button>
+        <button id="noBtn" ontouchstart="moveButton(event)" onmouseover="moveButton(event)"> لا ما اسامحه ابد </button>
+    </div>
+
+    <div id="message">
+        <h2 style="color: #ff4d6d;">أدري بيج تسامحيني </h2>
+        <p>ما عندج خيار ثاني، أنتي باقية وياي بكل الأحوال.. <br>
+        صحيح نسيت ميلادج، بس هالشي ما يعني إن أني هاملج، <br>
+    أنتي أقرب إنسان إلي وأعز شخص أعرفه بحياتي وأكثر من أثق بي <br>
+      وهاي اخر مرة انسى تاريخ ميلادج، <br>
+            أحبج يبعد دنيتي كلها.</p>
+    </div>
+
+    <script>
+        function moveButton(e) {
+            if (e) e.preventDefault();
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            const padding = 50;
+            const availableWidth = window.innerWidth - noBtn.clientWidth - padding;
+            const availableHeight = window.innerHeight - noBtn.clientHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * (availableWidth - padding)) + padding;
+            const randomY = Math.floor(Math.random() * (availableHeight - padding)) + padding;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none';
+
+            // تكبير زر "إي"
+            let currentFontSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentFontSize + 5) + 'px';
+            
+            let currentPaddingTop = parseFloat(window.getComputedStyle(yesBtn).paddingTop);
+            let currentPaddingLeft = parseFloat(window.getComputedStyle(yesBtn).paddingLeft);
+            yesBtn.style.padding = (currentPaddingTop + 3) + 'px ' + (currentPaddingLeft + 6) + 'px';
+        }
+
+        function showLove() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
